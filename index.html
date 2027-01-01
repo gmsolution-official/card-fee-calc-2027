@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 카드수수료 계산기 — 우대수수료율 구간별 한 달·1년 수수료 정산 | 지엠솔루션</title>
+<meta name="description" content="월 카드 매출과 연 매출 구간(영세·중소·일반), 체크카드 비중을 넣으면 우대수수료율 기준 한 달·1년 카드수수료와 부가세를 뺀 입금액을 바로 계산합니다. 2027년 기준 요율표와 3억원 경계 사례까지 정리했습니다.">
+<link rel="canonical" href="https://gmsolution.pythonanywhere.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="GM SOLUTION(지엠솔루션) 무료 계산기">
+<meta property="og:title" content="2027 카드수수료 계산기 — 우대수수료율 구간별 한 달·1년 수수료 정산">
+<meta property="og:description" content="월 카드 매출로 우대수수료율 구간별 카드수수료와 부가세를 뺀 입금액을 계산합니다. 연 매출 3억원 경계에서 수수료가 얼마나 뛰는지도 확인하세요.">
+<meta property="og:url" content="https://gmsolution.pythonanywhere.com/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b1836">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 카드수수료 계산기 (우대수수료율 구간별 정산)",
+      "url": "https://gmsolution.pythonanywhere.com/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko-KR",
+      "description": "월 카드 매출, 연 매출 구간(영세·중소·일반), 체크카드 비중을 넣으면 신용·체크 우대수수료율로 한 달·1년 카드수수료와 부가세를 뺀 입금액을 계산합니다.",
+      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+      "provider": {"@type": "Organization", "name": "GM SOLUTION(지엠솔루션)", "url": "https://node-jh.com/"}
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "우대수수료율은 신청해야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 여신금융협회가 매출을 확인해 카드사가 자동으로 적용합니다. 구간이 잘못된 것 같으면 카드사나 여신금융협회에 문의하세요."}},
+        {"@type": "Question", "name": "온라인 쇼핑몰도 같은 요율인가요?", "acceptedAnswer": {"@type": "Answer", "text": "결제대행사를 쓰는 하위가맹점도 우대 대상이 될 수 있지만, 결제대행사 수수료가 따로 있어 실제 요율은 계약서로 확인해야 합니다."}},
+        {"@type": "Question", "name": "연 매출이 30억원을 넘으면 몇 %인가요?", "acceptedAnswer": {"@type": "Answer", "text": "가맹점마다 카드사가 따로 정합니다. 그래서 이 계산기는 숫자를 넣어 두지 않았고, 카드사에서 안내받은 요율을 직접 넣도록 했습니다."}},
+        {"@type": "Question", "name": "연 매출 3억원을 살짝 넘으면 수수료가 얼마나 오르나요?", "acceptedAnswer": {"@type": "Answer", "text": "체크카드 비중 30% 기준으로 카드 매출이 월 2,500만원이면 영세 구간 요율로 한 달 81,250원입니다. 월 2,600만원이 되어 3억원을 넘으면 다음 구간이 되어 240,500원을 냅니다. 매출은 100만원 늘었는데 수수료는 159,250원 늘어납니다."}},
+        {"@type": "Question", "name": "카드수수료에 부가세가 붙나요?", "acceptedAnswer": {"@type": "Answer", "text": "결제 금액은 부가세가 포함된 금액이라 카드 매출 2,000만원에는 부가세가 약 181만 8천원 들어 있습니다. 부가세는 수수료를 빼기 전 결제 금액으로 신고하고, 카드수수료는 비용으로 처리합니다."}}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --navy:#0b1836; --ink:#14203a; --muted:#4d5b76; --line:#d3dbea; --line2:#aab7d0;
+    --bg:#e9eef7; --paper:#fff; --c1:#0e7c86; --c2:#b45309; --tint:#e7f7f7; --bad:#b3261e; --ok:#1e7a46;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{
+    background:linear-gradient(180deg,#e4f0f2 0%,#f4f6fb 280px,#f4f6fb 100%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Pretendard,sans-serif;
+    line-height:1.6; font-size:16px; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:28px 18px 48px}
+  .head{padding:10px 4px 20px}
+  .brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.02em;color:var(--navy);font-size:13px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .brand i{width:10px;height:10px;background:var(--c1);border-radius:3px;display:inline-block}
+  h1{font-size:clamp(25px,4.5vw,38px);line-height:1.24;letter-spacing:-.02em;margin:14px 0 8px;color:var(--navy);font-weight:800}
+  h1 span{color:var(--c1);font-size:.56em;display:block;margin-top:6px;font-weight:700;line-height:1.35}
+  .lead{margin:0;color:var(--muted);font-size:15.5px;max-width:720px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 1px 0 rgba(11,24,54,.04),0 8px 24px -18px rgba(11,24,54,.35)}
+  h2{font-size:19px;margin:0 0 12px;color:var(--navy);letter-spacing:-.01em}
+  h3{font-size:16px;margin:16px 0 8px;color:var(--navy)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  label{font-size:13.5px;font-weight:700;color:var(--ink)}
+  input[type=date],input[type=text],select{
+    width:100%;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);
+    font:inherit;font-size:16px;padding:10px 12px;outline:none;
+  }
+  input:focus,select:focus{border-color:var(--c1);box-shadow:0 0 0 3px rgba(14,124,134,.15)}
+  .hint{margin:0;font-size:12.5px;color:var(--muted)}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+  .quick button,.btn{font:inherit;font-size:13.5px;font-weight:700;border:1px solid var(--line2);background:#fbfcff;color:var(--navy);border-radius:999px;padding:7px 12px;cursor:pointer;text-decoration:none;display:inline-block}
+  .quick button:hover,.btn:hover{border-color:var(--c1);color:var(--c1)}
+  .result{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  .big{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--tint);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .big span{font-size:14px;font-weight:700;color:var(--muted)}
+  .big strong{font-size:clamp(25px,5vw,34px);color:var(--c1);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  dl.rows{margin:0;display:flex;flex-direction:column}
+  dl.rows div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #edf1f8}
+  dl.rows div:last-child{border-bottom:0}
+  dl.rows dt{color:var(--muted);font-size:14px}
+  dl.rows dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+  dl.rows div.on dt{color:var(--ink)}
+  dl.rows div.on dd{color:var(--c1)}
+  .note{margin:12px 0 0;font-size:13px;color:var(--muted);background:#f7f9fd;border-left:3px solid var(--line2);padding:8px 10px;border-radius:0 8px 8px 0}
+  .alert{margin:10px 0 0;font-size:13.5px;color:var(--bad);font-weight:600}
+  .tbl-wrap{margin-top:10px;overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:8px 9px;border-bottom:1px solid #e6ebf5;text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--muted);font-weight:700;font-size:12.5px;background:#f8fafd}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .compare div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfcff}
+  .compare div.win{border-color:var(--c1);background:var(--tint)}
+  .compare b{display:block;font-size:13px;color:var(--muted)}
+  .compare strong{display:block;font-size:21px;margin-top:2px;font-variant-numeric:tabular-nums}
+  .compare small{color:var(--muted);font-size:12.5px}
+  ul.pts{margin:0;padding-left:20px}
+  ul.pts li{margin:5px 0}
+  details.faq{border-top:1px solid #edf1f8;padding:10px 0}
+  details.faq:first-of-type{border-top:0}
+  details.faq summary{font-weight:700;cursor:pointer;font-size:15px;color:var(--navy)}
+  details.faq p{margin:7px 0 0;font-size:14px;color:var(--muted)}
+  footer.foot{margin-top:22px;padding:16px 4px 0;font-size:13.5px;color:var(--muted)}
+  .links{margin:0 0 10px;line-height:1.9}
+  .links a{color:var(--c1);font-weight:600;word-break:break-all}
+  .fine{font-size:12.5px;line-height:1.7;margin:0}
+  @media (max-width:680px){
+    .grid,.grid3,.compare{grid-template-columns:1fr}
+    .card{padding:16px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <span class="brand"><i></i>GM SOLUTION · 무료 카드수수료 계산기</span>
+    <h1>2027 카드수수료 계산기<span>우대수수료율 구간(영세·중소)으로 한 달·1년 수수료와 입금액 계산</span></h1>
+    <p class="lead">월 카드 매출과 연 매출 구간, 체크카드 비중을 넣으면 신용·체크카드 우대수수료율로 한 달 수수료와 부가세를 뺀 입금액을 바로 계산합니다. 연 매출 3억원을 넘길 때 수수료가 얼마나 뛰는지도 함께 확인하세요.</p>
+  </header>
+
+  <section class="card" aria-labelledby="h-calc">
+    <h2 id="h-calc">내 가게 카드수수료 계산하기</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="sales">월 카드 매출 (부가세 포함 결제 금액)</label>
+        <input id="sales" type="text" inputmode="numeric" autocomplete="off" value="20,000,000">
+        <p class="hint">손님이 카드로 결제한 금액 전체입니다. 부가세가 들어 있어요.</p>
+      </div>
+      <div class="field">
+        <label for="tier">연 매출 구간 (1년 카드·현금 매출 합계)</label>
+        <select id="tier">
+          <option value="0" selected>영세: 3억원 이하 (신용 0.40% · 체크 0.15%)</option>
+          <option value="1">중소: 3억 초과 5억 이하 (1.00% · 0.75%)</option>
+          <option value="2">중소: 5억 초과 10억 이하 (1.15% · 0.90%)</option>
+          <option value="3">중소: 10억 초과 30억 이하 (1.45% · 1.15%)</option>
+          <option value="4">일반: 30억원 초과 (카드사 안내 요율 직접 입력)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="check">체크카드 비중(%)</label>
+        <input id="check" type="text" inputmode="numeric" autocomplete="off" value="30">
+        <p class="hint">카드 매출 중 체크카드가 차지하는 비율입니다. 0~100 사이로 넣으세요.</p>
+      </div>
+      <div class="field" id="custom-field" hidden>
+        <label for="custom">내 카드 요율(%) — 일반 구간</label>
+        <input id="custom" type="text" inputmode="decimal" autocomplete="off" value="">
+        <p class="hint">카드사 안내문에 적힌 요율입니다. 신용·체크를 나누지 않고 한 요율로 계산합니다.</p>
+      </div>
+    </div>
+    <div class="quick">
+      <button type="button" id="preset-base">기본 예시 (월 2,000만원 · 영세)</button>
+      <button type="button" id="preset-3eok">3억원 경계 (월 2,500만원 · 영세)</button>
+      <button type="button" id="preset-over">3억원 초과 (월 2,600만원 · 중소)</button>
+    </div>
+
+    <div class="result" aria-live="polite">
+      <div class="big"><span>한 달 카드수수료</span><strong id="big">65,000원</strong></div>
+      <dl class="rows">
+        <div><dt>적용 구간</dt><dd id="r-tier">영세 (연 매출 3억원 이하)</dd></div>
+        <div><dt>적용 요율 (신용 / 체크)</dt><dd id="r-rate">0.40% / 0.15%</dd></div>
+        <div><dt>평균 수수료율</dt><dd id="r-avg">0.33%</dd></div>
+        <div><dt>1년 카드수수료</dt><dd id="r-year">780,000원</dd></div>
+        <div class="on"><dt>수수료를 뺀 입금액 (한 달)</dt><dd id="r-deposit">19,935,000원</dd></div>
+        <div><dt>매출 속 부가세</dt><dd id="r-vat">1,818,182원</dd></div>
+        <div><dt>수수료와 부가세를 뺀 돈</dt><dd id="r-net">18,116,818원</dd></div>
+      </dl>
+      <p class="alert" id="alert" hidden></p>
+      <p class="note">매출은 부가세가 들어 있는 결제 금액으로 봅니다. 면세 매출이면 부가세 줄은 보지 않으셔도 됩니다. 온라인 결제대행사(PG)의 수수료는 따로 확인하세요. 결과는 참고용입니다.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-tiers">
+    <h2 id="h-tiers">2027 우대수수료율 구간표</h2>
+    <p class="lead" style="font-size:14.5px">연 매출 30억원 이하 가맹점이 우대수수료율 대상입니다. 구간은 국세청에 신고한 매출로 1년에 두 번(상반기·하반기) 다시 정합니다.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>연 매출</th><th>신용카드</th><th>체크카드</th></tr></thead>
+        <tbody>
+          <tr><td>3억원 이하</td><td>0.40%</td><td>0.15%</td></tr>
+          <tr><td>3억 초과 5억 이하</td><td>1.00%</td><td>0.75%</td></tr>
+          <tr><td>5억 초과 10억 이하</td><td>1.15%</td><td>0.90%</td></tr>
+          <tr><td>10억 초과 30억 이하</td><td>1.45%</td><td>1.15%</td></tr>
+          <tr><td>30억원 초과</td><td colspan="2">가맹점마다 다름 (카드사 안내 요율)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">출처: 금융위원회 2026년 8월 11일 발표, 8월 14일부터 적용. 전체 신용카드 가맹점의 95.7%가 우대 대상입니다. 따로 신청하지 않아도 카드사가 적용해 줍니다. 새로 문을 연 가게는 매출 자료가 없어 처음에 일반 요율이 붙을 수 있고, 나중에 영세·중소 가맹점으로 확인되면 더 낸 수수료를 돌려받습니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-table">
+    <h2 id="h-table">가게 규모별로 한 달에 얼마를 내나요?</h2>
+    <p class="lead" style="font-size:14.5px">체크카드 비중을 30%로 잡았습니다. 구간은 1년 매출로 정해지니 열두 달 매출을 더해서 보세요.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>월 카드 매출</th><th>적용 구간</th><th>한 달 수수료</th><th>1년 수수료</th></tr></thead>
+        <tbody id="tbl-body">
+          <tr><td>2,000만원</td><td>3억원 이하</td><td>65,000원</td><td>780,000원</td></tr>
+          <tr><td>3,500만원</td><td>3억~5억원</td><td>323,750원</td><td>3,885,000원</td></tr>
+          <tr><td>6,000만원</td><td>5억~10억원</td><td>645,000원</td><td>7,740,000원</td></tr>
+          <tr><td>1억 5,000만원</td><td>10억~30억원</td><td>2,040,000원</td><td>24,480,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-edge">
+    <h2 id="h-edge">연 매출 3억원을 살짝 넘으면</h2>
+    <div class="compare">
+      <div>
+        <b>월 카드 매출 2,500만원 (연 3억원 · 영세)</b>
+        <strong id="edge-a">81,250원</strong>
+        <small>신용 0.40% · 체크 0.15%, 체크 비중 30% 기준 한 달 수수료</small>
+      </div>
+      <div class="win">
+        <b>월 카드 매출 2,600만원 (연 3억 1,200만원 · 중소)</b>
+        <strong id="edge-b">240,500원</strong>
+        <small>신용 1.00% · 체크 0.75% 적용 — 100만원 늘 때 수수료는 159,250원 늘어남</small>
+      </div>
+    </div>
+    <p class="note">그렇다고 매출을 줄일 이유는 없습니다. 늘어난 매출에서 남는 돈이 보통 더 큽니다. 다만 구간은 반년마다 다시 정해지므로 매출이 경계에 가까운 가게는 다음 반기의 수수료를 미리 늘려 잡아 두는 것이 좋습니다. 구간을 나누는 매출에는 현금 매출도 들어갑니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-faq">
+    <h2 id="h-faq">자주 묻는 질문</h2>
+    <details class="faq"><summary>카드수수료는 어떤 구조인가요?</summary><p>손님이 카드로 결제하면 카드사가 수수료를 떼고 며칠 뒤 가게 통장에 넣어 줍니다. 수수료에는 카드사가 돈을 먼저 내주는 비용, 결제망을 쓰는 비용, 관리 비용이 들어 있습니다. 결제 금액이 기준이라 부가세가 포함된 금액에 요율을 곱합니다. 2,000만원 매출에 0.40%면 8만원입니다. 체크카드는 요율이 더 낮습니다.</p></details>
+    <details class="faq"><summary>우대수수료율은 누가 받을 수 있나요?</summary><p>연 매출이 30억원 이하인 가맹점이 대상입니다. 국세청에 신고한 매출을 바탕으로 1년에 두 번, 상반기와 하반기에 다시 정합니다. 2026년 하반기 요율은 8월 14일부터 적용되고 있고 전체 신용카드 가맹점의 95.7%가 대상입니다. 따로 신청하지 않아도 카드사가 적용해 줍니다.</p></details>
+    <details class="faq"><summary>카드수수료와 부가세는 어떤 관계인가요?</summary><p>카드 매출 2,000만원에는 부가세가 약 181만 8천원 들어 있습니다. 통장에 들어온 돈이 모두 내 돈이 아니라는 뜻입니다. 부가세는 수수료를 빼기 전 결제 금액으로 신고하고, 카드수수료는 비용으로 처리합니다. 개인사업자는 카드 매출의 일부를 부가세에서 빼 주는 신용카드 매출세액공제를 받을 수 있습니다. 공제율과 한도, 적용 기간은 바뀔 수 있어 신고 전에 홈택스에서 확인해야 합니다.</p></details>
+    <details class="faq"><summary>수수료가 맞게 빠졌는지 어떻게 확인하나요?</summary><p>카드사별로 입금 날짜와 금액이 달라 통장만 보면 헷갈립니다. 한 달 결제 합계와 입금 합계를 비교해 빠진 돈을 결제 합계로 나눠 보세요. 계산기의 평균 수수료율과 크게 다르면 취소 건, 밴 수수료, 온라인 결제대행사 수수료가 섞였는지 확인합니다.</p></details>
+    <details class="faq"><summary>현금영수증 매출은 어떻게 처리하나요?</summary><p>현금영수증에는 카드수수료가 붙지 않습니다. 하지만 카드 매출과 똑같이 신고해야 합니다. 의무발행 업종은 10만원 이상 현금을 받으면 손님이 말하지 않아도 발급해야 합니다. 카드로 낸다고 돈을 더 받거나 현금만 받겠다고 하는 것은 여신전문금융업법에서 금지합니다.</p></details>
+    <details class="faq"><summary>우대수수료율은 신청해야 하나요?</summary><p>아니요. 여신금융협회가 매출을 확인해 카드사가 자동으로 적용합니다. 구간이 잘못된 것 같으면 카드사나 여신금융협회에 문의하세요.</p></details>
+    <details class="faq"><summary>온라인 쇼핑몰도 같은 요율인가요?</summary><p>결제대행사를 쓰는 하위가맹점도 우대 대상이 될 수 있지만, 결제대행사 수수료가 따로 있어 실제 요율은 계약서로 확인해야 합니다.</p></details>
+  </section>
+
+  <footer class="foot">
+    <p class="links">
+      공식 카드수수료 계산기(전체 기능): <a href="https://node-jh.com/tools/card-fee/" target="_blank" rel="noopener">https://node-jh.com/tools/card-fee/</a><br>
+      무료 계산기 15종 모아 보기: <a href="https://node-jh.com/tools/" target="_blank" rel="noopener">https://node-jh.com/tools/</a>
+    </p>
+    <p class="fine">
+      기준 확인일 2026-12-24 · 금융위원회 2026-08-11 우대수수료율 발표(8월 14일 적용)<br>
+      참고용 계산입니다. 신고·계약 전 카드사나 세무사에게 확인하세요.<br>
+      GM SOLUTION(지엠솔루션)이 만들었습니다.
+    </p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var num = function (s) { return Number(String(s == null ? '' : s).replace(/[^0-9.]/g, '')) || 0; };
+  var intNum = function (s) { return Number(String(s == null ? '' : s).replace(/[^0-9]/g, '')) || 0; };
+  var TIERS = [
+    { name: '영세 (연 매출 3억원 이하)', c: 0.40, d: 0.15, short: '3억원 이하' },
+    { name: '중소 (3억 초과 5억 이하)', c: 1.00, d: 0.75, short: '3억~5억원' },
+    { name: '중소 (5억 초과 10억 이하)', c: 1.15, d: 0.90, short: '5억~10억원' },
+    { name: '중소 (10억 초과 30억 이하)', c: 1.45, d: 1.15, short: '10억~30억원' },
+    { name: '일반 (연 매출 30억원 초과)', c: null, d: null, short: '30억원 초과' }
+  ];
+
+  function compute(sales, tierIdx, checkPct, customRate) {
+    if (!(sales > 0)) return { error: '월 카드 매출을 넣어 주세요.' };
+    var t = TIERS[tierIdx] || TIERS[0];
+    var rc, rd;
+    if (t.c == null) {
+      if (!(customRate > 0)) return { error: '30억원 초과(일반) 구간은 카드사에서 안내받은 요율(%)을 넣어 주세요.' };
+      rc = customRate; rd = customRate;
+    } else { rc = t.c; rd = t.d; }
+    var cp = Math.min(100, Math.max(0, checkPct));
+    var fee = sales * ((1 - cp / 100) * rc / 100 + (cp / 100) * rd / 100);
+    var avg = Math.round((rc * (100 - cp) + rd * cp)) / 100;
+    var vat = sales - sales / 1.1;
+    var net = sales - vat - fee;
+    return { tier: t, rc: rc, rd: rd, cp: cp, fee: fee, avg: avg, vat: vat, net: net, deposit: sales - fee, year: fee * 12, sales: sales };
+  }
+
+  function render() {
+    var sales = intNum($('sales').value);
+    var tierIdx = Number($('tier').value) || 0;
+    var cp = num($('check').value);
+    var custom = num($('custom').value);
+    $('custom-field').hidden = tierIdx !== 4;
+    var r = compute(sales, tierIdx, cp, custom);
+    var a = $('alert');
+    if (r.error) {
+      $('big').textContent = '-';
+      ['r-tier','r-rate','r-avg','r-year','r-deposit','r-vat','r-net'].forEach(function (id) { $(id).textContent = '-'; });
+      a.hidden = false; a.textContent = r.error;
+      return;
+    }
+    a.hidden = true; a.textContent = '';
+    $('big').textContent = won(r.fee);
+    $('r-tier').textContent = r.tier.name;
+    $('r-rate').textContent = r.rc.toFixed(2) + '% / ' + r.rd.toFixed(2) + '%';
+    $('r-avg').textContent = r.avg.toFixed(2) + '%';
+    $('r-year').textContent = won(r.year);
+    $('r-deposit').textContent = won(r.deposit);
+    $('r-vat').textContent = won(r.vat);
+    $('r-net').textContent = won(r.net);
+  }
+
+  function setPreset(sales, tier, check, custom) {
+    $('sales').value = sales; $('tier').value = String(tier); $('check').value = check; $('custom').value = custom || '';
+    render();
+  }
+  $('preset-base').addEventListener('click', function () { setPreset('20,000,000', 0, '30'); });
+  $('preset-3eok').addEventListener('click', function () { setPreset('25,000,000', 0, '30'); });
+  $('preset-over').addEventListener('click', function () { setPreset('26,000,000', 1, '30'); });
+  ['sales', 'tier', 'check', 'custom'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  // 표와 경계 사례 값 계산 (체크카드 비중 30%)
+  var rows = [[20000000, 0], [35000000, 1], [60000000, 2], [150000000, 3]];
+  var tb = $('tbl-body');
+  if (tb) {
+    tb.innerHTML = '';
+    rows.forEach(function (row) {
+      var r = compute(row[0], row[1], 30, 0);
+      var tr = document.createElement('tr');
+      var label = row[0] === 150000000 ? '1억 5,000만원' : (row[0] / 10000).toLocaleString('ko-KR') + '만원';
+      tr.innerHTML = '<td>' + label + '</td><td>' + r.tier.short + '</td><td>' + won(r.fee) + '</td><td>' + won(r.year) + '</td>';
+      tb.appendChild(tr);
+    });
+  }
+  var ea = compute(25000000, 0, 30, 0), eb = compute(26000000, 1, 30, 0);
+  if (ea && !ea.error) $('edge-a').textContent = won(ea.fee);
+  if (eb && !eb.error) $('edge-b').textContent = won(eb.fee);
+
+  render();
+})();
+</script>
+</body>
+</html>
